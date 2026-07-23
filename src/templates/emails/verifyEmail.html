@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verify Your Email — {{APP_NAME}}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4ff; color: #333; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(99,102,241,0.12); }
+    .header { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); padding: 48px 40px; text-align: center; }
+    .header h1 { color: #fff; font-size: 28px; font-weight: 700; }
+    .header p { color: rgba(255,255,255,0.85); margin-top: 8px; font-size: 15px; }
+    .body { padding: 40px; }
+    .greeting { font-size: 20px; font-weight: 600; color: #1e1b4b; margin-bottom: 16px; }
+    .text { font-size: 15px; line-height: 1.7; color: #6b7280; margin-bottom: 24px; }
+    .otp-box { background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 12px; padding: 28px; text-align: center; margin: 24px 0; }
+    .otp-label { color: rgba(255,255,255,0.8); font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .otp-code { color: #ffffff; font-size: 42px; font-weight: 800; letter-spacing: 10px; font-family: 'Courier New', monospace; }
+    .otp-expire { color: rgba(255,255,255,0.75); font-size: 13px; margin-top: 12px; }
+    .warning { background: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: #92400e; margin: 20px 0; }
+    .divider { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+    .footer { background: #f9fafb; padding: 24px 40px; text-align: center; }
+    .footer p { font-size: 12px; color: #9ca3af; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <h1>{{APP_NAME}}</h1>
+      <p>Email Verification</p>
+    </div>
+    <div class="body">
+      <p class="greeting">Hi {{NAME}},</p>
+      <p class="text">
+        To complete your registration, please use the One-Time Password (OTP) below to verify your email address.
+      </p>
+      <div class="otp-box">
+        <p class="otp-label">Your Verification Code</p>
+        <p class="otp-code">{{OTP}}</p>
+        <p class="otp-expire">⏱ Expires in 10 minutes</p>
+      </div>
+      <div class="warning">
+        🔒 Never share this code with anyone. Our team will never ask for your OTP.
+      </div>
+      <p class="text">
+        If you didn't create an account with <strong>{{APP_NAME}}</strong>, you can safely ignore this email.
+      </p>
+      <hr class="divider"/>
+      <p class="text" style="font-size:13px;">Sent to: <strong>{{EMAIL}}</strong></p>
+    </div>
+    <div class="footer">
+      <p>© {{YEAR}} {{APP_NAME}}. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

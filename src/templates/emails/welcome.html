@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome to {{APP_NAME}}</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4ff; color: #333; }
+    .wrapper { max-width: 600px; margin: 40px auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(99,102,241,0.12); }
+    .header { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); padding: 48px 40px; text-align: center; }
+    .header h1 { color: #fff; font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+    .header p { color: rgba(255,255,255,0.85); margin-top: 8px; font-size: 15px; }
+    .body { padding: 40px; }
+    .greeting { font-size: 20px; font-weight: 600; color: #1e1b4b; margin-bottom: 16px; }
+    .text { font-size: 15px; line-height: 1.7; color: #6b7280; margin-bottom: 20px; }
+    .badge { display: inline-block; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 100px; margin-bottom: 28px; }
+    .divider { border: none; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+    .footer { background: #f9fafb; padding: 24px 40px; text-align: center; }
+    .footer p { font-size: 12px; color: #9ca3af; line-height: 1.6; }
+    .footer a { color: #6366f1; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header">
+      <h1>{{APP_NAME}}</h1>
+      <p>Welcome aboard 🎉</p>
+    </div>
+    <div class="body">
+      <p class="greeting">Hi {{NAME}},</p>
+      <p class="text">
+        We're thrilled to have you join <strong>{{APP_NAME}}</strong>! Your account has been created successfully.
+      </p>
+      <span class="badge">✓ Account Created</span>
+      <p class="text">
+        Before you can start using your account, you need to verify your email address. 
+        We've sent a separate OTP to this address for that purpose.
+      </p>
+      <p class="text">
+        If you have any questions or need help, feel free to reach out to our support team.
+      </p>
+      <hr class="divider"/>
+      <p class="text" style="font-size:13px;">
+        Registered email: <strong>{{EMAIL}}</strong>
+      </p>
+    </div>
+    <div class="footer">
+      <p>© {{YEAR}} {{APP_NAME}}. All rights reserved.</p>
+      <p>You received this email because an account was created with this address.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,146 +1,79 @@
-// This is your Prisma schema file,
+// This is your Prisma schema file
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
-enum OtpType {
-  EMAIL_VERIFICATION
-  PASSWORD_RESET
-  LOGIN
+// ─── Enums ──────────────────────────────────────────────────────────────────
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  USER
 }
+
+enum Status {
+  PENDING_EMAIL_VERIFICATION
+  ACTIVE
+  INACTIVE
+  BANNED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+// ─── User Model ──────────────────────────────────────────────────────────────
 
 model User {
-  id String @id @default(cuid())
+  id    String @id @default(uuid())
 
-  name     String
-  email    String @unique
+  // Basic Info
+  name    String
+  email   String  @unique
+  phone   String?
+  address String?
+
+  // Auth
   password String
+  role     Role   @default(USER)
 
-  emailVerified   Boolean   @default(false)
-  emailVerifiedAt DateTime?
+  // Profile
+  gender Gender?
+  dob    DateTime?
+  bio    String?
+  avatar String?
 
-  isActive Boolean @default(true)
+  // Email Verification
+  emailVerified Boolean @default(false)
+  status        Status  @default(PENDING_EMAIL_VERIFICATION)
 
+  // OTP (Email Verification)
+  otp         String?
+  otpExpireAt DateTime?
+
+  // Password Reset OTP
+  resetOtp         String?
+  resetOtpExpireAt DateTime?
+
+  // Session
+  refreshToken String?
+  lastLogin    DateTime?
+
+  // Timestamps
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
   deletedAt DateTime?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  roles          UserRole[]
-  refreshTokens  RefreshToken[]
-  loginHistories LoginHistory[]
 
   @@index([email])
   @@index([deletedAt])
-}
-
-model Role {
-  id String @id @default(cuid())
-
-  name        String  @unique
-  description String?
-
-  users       UserRole[]
-  permissions RolePermission[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model Permission {
-  id String @id @default(cuid())
-
-  name        String  @unique
-  description String?
-
-  roles RolePermission[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model UserRole {
-  userId String
-  roleId String
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
-
-  @@id([userId, roleId])
-  @@index([userId])
-  @@index([roleId])
-}
-
-model RolePermission {
-  roleId       String
-  permissionId String
-
-  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
-
-  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
-
-  @@id([roleId, permissionId])
-  @@index([roleId])
-  @@index([permissionId])
-}
-
-model Otp {
-  id String @id @default(cuid())
-
-  email String
-
-  code String
-
-  type OtpType
-
-  expiresAt DateTime
-
-  verified Boolean @default(false)
-
-  createdAt DateTime @default(now())
-
-  @@index([email])
-}
-
-model RefreshToken {
-  id String @id @default(cuid())
-
-  token String @unique
-
-  userId String
-
-  expiresAt DateTime
-
-  revoked Boolean @default(false)
-
-  createdAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
-}
-
-model LoginHistory {
-  id String @id @default(cuid())
-
-  userId String
-
-  ipAddress String?
-
-  userAgent String?
-
-  loginAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
 }
